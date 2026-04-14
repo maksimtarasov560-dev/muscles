@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Строение поперечно-полосатой мышцы</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #0f172a, #111827, #1e293b);
+      color: #ffffff;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(59,130,246,0.16), transparent 25%),
+        radial-gradient(circle at 80% 25%, rgba(16,185,129,0.14), transparent 22%),
+        radial-gradient(circle at 50% 80%, rgba(168,85,247,0.12), transparent 28%);
+      animation: pulseBg 8s ease-in-out infinite;
+    }
+
+    @keyframes pulseBg {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.03); opacity: 0.9; }
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      width: 100%;
+      height: 100vh;
+      padding: 24px;
+    }
+
+    .panel {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 28px;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.28);
+      backdrop-filter: blur(14px);
+      overflow: hidden;
+    }
+
+    .left-panel {
+      display: flex;
+      flex-direction: column;
+      padding: 28px;
+      min-width: 0;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .title-wrap h1 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.15;
+      font-weight: 800;
+    }
+
+    .title-wrap p {
+      margin: 8px 0 0;
+      font-size: 15px;
+      color: rgba(255,255,255,0.82);
+    }
+
+    .stage-badge {
+      background: linear-gradient(135deg, #22c55e, #3b82f6);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 8px 20px rgba(34,197,94,0.24);
+    }
+
+    .progress-wrap {
+      margin-bottom: 22px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      color: rgba(255,255,255,0.82);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 14px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 33.33%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #22c55e, #38bdf8, #a855f7);
+      transition: width 0.5s ease;
+    }
+
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 0;
+    }
+
+    .task-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 24px;
+      padding: 24px;
+      animation: fadeIn 0.45s ease;
+      overflow: auto;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .task-card h2 {
+      margin: 0 0 14px;
+      font-size: 26px;
+      line-height: 1.2;
+    }
+
+    .task-card .task-text {
+      font-size: 20px;
+      line-height: 1.55;
+      margin-bottom: 18px;
+      color: #ffffff;
+    }
+
+    .task-card ul,
+    .task-card ol {
+      margin: 10px 0 18px 24px;
+      padding: 0;
+      font-size: 19px;
+      line-height: 1.55;
+    }
+
+    .note-box {
+      background: rgba(59,130,246,0.12);
+      border: 1px solid rgba(96,165,250,0.26);
+      border-radius: 18px;
+      padding: 14px 16px;
+      font-size: 17px;
+      line-height: 1.5;
+      color: rgba(255,255,255,0.92);
+    }
+
+    .descriptor-card {
+      background: rgba(34,197,94,0.1);
+      border: 1px solid rgba(74,222,128,0.24);
+      border-radius: 22px;
+      padding: 20px;
+    }
+
+    .descriptor-card h3 {
+      margin: 0 0 12px;
+      font-size: 21px;
+      color: #bbf7d0;
+    }
+
+    .descriptor-card ul {
+      margin: 0;
+      padding-left: 22px;
+      font-size: 17px;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.95);
+    }
+
+    .footer-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .tip {
+      color: rgba(255,255,255,0.8);
+      font-size: 14px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: linear-gradient(135deg, #22c55e, #3b82f6);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 16px 24px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      box-shadow: 0 12px 24px rgba(59,130,246,0.25);
+    }
+
+    .nav-btn:hover { transform: translateY(-2px); }
+    .nav-btn:active { transform: translateY(0); }
+
+    .right-panel {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .image-frame {
+      width: 100%;
+      height: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .image-overlay {
+      position: absolute;
+      inset: auto 16px 16px 16px;
+      background: rgba(15,23,42,0.62);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 18px;
+      padding: 14px 16px;
+      backdrop-filter: blur(10px);
+    }
+
+    .image-overlay h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+
+    .image-overlay p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.45;
+      color: rgba(255,255,255,0.86);
+    }
+
+    .final-screen {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .final-screen.active { display: block; }
+
+    .final-screen h2 {
+      font-size: 34px;
+      margin: 10px 0 14px;
+    }
+
+    .final-screen p {
+      font-size: 20px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.9);
+      margin: 0 0 20px;
+    }
+
+    .restart-btn {
+      border: none;
+      background: linear-gradient(135deg, #a855f7, #3b82f6);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 16px 24px;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(168,85,247,0.25);
+    }
+
+    @media (max-width: 1100px) {
+      body { overflow: auto; }
+      .app {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: 100vh;
+      }
+      .right-panel {
+        min-height: 420px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .left-panel { padding: 18px; }
+      .task-card { padding: 18px; }
+      .descriptor-card { padding: 16px; }
+      .title-wrap h1 { font-size: 24px; }
+      .task-card h2 { font-size: 22px; }
+      .task-card .task-text,
+      .task-card ul,
+      .task-card ol { font-size: 17px; }
+      .nav-btn, .restart-btn { width: 100%; }
+      .footer-controls { align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <div class="app">
+    <section class="panel left-panel">
+      <div class="header">
+        <div class="title-wrap">
+          <h1>Индивидуальная работа</h1>
+          <p>Тема: строение поперечно-полосатой мышцы</p>
+        </div>
+        <div class="stage-badge" id="stageBadge">Тур 1 из 3</div>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>Продвижение по заданиям</span>
+          <span id="progressText">33%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="content" id="contentArea">
+        <div>
+          <div class="task-card" id="taskCard"></div>
+          <div class="descriptor-card" id="descriptorCard"></div>
+        </div>
+
+        <div class="footer-controls">
+          <div class="tip" id="tipText">Прочитай задание внимательно и выполни его самостоятельно.</div>
+          <button class="nav-btn" id="nextBtn">Перейти к следующему туру</button>
+        </div>
+      </div>
+
+      <div class="final-screen" id="finalScreen">
+        <div class="stage-badge" style="display:inline-block;">Работа завершена</div>
+        <h2>Отлично!</h2>
+        <p>
+          Ты прошёл все 3 тура по теме <b>«Строение поперечно-полосатой мышцы»</b>.<br>
+          Теперь можно обсудить ответы, провести самопроверку или перейти к общему разбору.
+        </p>
+        <button class="restart-btn" id="restartBtn">Начать заново</button>
+      </div>
+    </section>
+
+    <section class="panel right-panel">
+      <div class="image-frame">
+        <img src="https://avatars.mds.yandex.net/i?id=9b789d176aaaf33bb6916f901ce1bf31_l-5234670-images-thumbs&n=13" alt="Строение поперечно-полосатой мышцы" />
+        <div class="image-overlay">
+          <h3>Визуальная опора</h3>
+          <p>Используй изображение справа при выполнении всех трёх туров: оно помогает вспомнить части мышцы и связь строения с функцией.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const tours = [
+      {
+        title: 'Тур 1. Подпиши основные части',
+        task: `
+          <div class="task-text">
+            Рассмотри изображение справа и подпиши основные части строения поперечно-полосатой мышцы.
+          </div>
+          <ul>
+            <li>мышечное волокно</li>
+            <li>миофибрилла</li>
+            <li>саркомер</li>
+            <li>актин</li>
+            <li>миозин</li>
+          </ul>
+          <div class="note-box">
+            Запиши ответы в тетрадь или на лист. Старайся располагать названия в логической последовательности: от крупной структуры к более мелкой.
+          </div>
+        `,
+        descriptors: `
+          <h3>Дескрипторы</h3>
+          <ul>
+            <li>Подписал 5 частей правильно — <b>3 балла</b></li>
+            <li>Подписал 3–4 части правильно — <b>2 балла</b></li>
+            <li>Подписал 1–2 части правильно — <b>1 балл</b></li>
+          </ul>
+        `,
+        tip: 'Сначала найди самые крупные структуры, затем переходи к более мелким.'
+      },
+      {
+        title: 'Тур 2. Объясни, почему мышца поперечно-полосатая',
+        task: `
+          <div class="task-text">
+            Ответь кратко на вопрос: <b>почему поперечно-полосатая мышца имеет полосатый вид?</b>
+          </div>
+          <ol>
+            <li>Укажи, какие белки участвуют в этом.</li>
+            <li>Объясни, как их расположение связано с полосатостью.</li>
+          </ol>
+          <div class="note-box">
+            Объём ответа: 2–3 предложения. Постарайся использовать термины <b>актин</b> и <b>миозин</b>.
+          </div>
+        `,
+        descriptors: `
+          <h3>Дескрипторы</h3>
+          <ul>
+            <li>Полностью объяснил причину через расположение актина и миозина — <b>3 балла</b></li>
+            <li>Ответ частично верный, но неполный — <b>2 балла</b></li>
+            <li>Ответ общий, без точного объяснения — <b>1 балл</b></li>
+          </ul>
+        `,
+        tip: 'Вспомни, что чередование светлых и тёмных участков связано со строением миофибрилл.'
+      },
+      {
+        title: 'Тур 3. Установи правильную последовательность',
+        task: `
+          <div class="task-text">
+            Расставь этапы сокращения поперечно-полосатой мышцы в правильном порядке.
+          </div>
+          <ul>
+            <li>укорочение саркомера</li>
+            <li>взаимодействие актина и миозина</li>
+            <li>поступление нервного импульса</li>
+            <li>выделение энергии АТФ</li>
+          </ul>
+          <div class="note-box">
+            Запиши последовательность цифрами или полностью словами. После этого попробуй устно объяснить, почему именно такой порядок является верным.
+          </div>
+        `,
+        descriptors: `
+          <h3>Дескрипторы</h3>
+          <ul>
+            <li>Последовательность полностью верна — <b>4 балла</b></li>
+            <li>Допущена 1 ошибка — <b>3 балла</b></li>
+            <li>Допущено 2 ошибки — <b>2 балла</b></li>
+            <li>Допущено более 2 ошибок — <b>1 балл</b></li>
+          </ul>
+        `,
+        tip: 'Подумай, что происходит сначала: сигнал, энергия, взаимодействие белков или изменение длины саркомера.'
+      }
+    ];
+
+    const taskCard = document.getElementById('taskCard');
+    const descriptorCard = document.getElementById('descriptorCard');
+    const nextBtn = document.getElementById('nextBtn');
+    const stageBadge = document.getElementById('stageBadge');
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+    const tipText = document.getElementById('tipText');
+    const contentArea = document.getElementById('contentArea');
+    const finalScreen = document.getElementById('finalScreen');
+    const restartBtn = document.getElementById('restartBtn');
+
+    let currentTour = 0;
+
+    function renderTour() {
+      const tour = tours[currentTour];
+      taskCard.innerHTML = `<h2>${tour.title}</h2>${tour.task}`;
+      descriptorCard.innerHTML = tour.descriptors;
+      stageBadge.textContent = `Тур ${currentTour + 1} из ${tours.length}`;
+      const progress = ((currentTour + 1) / tours.length) * 100;
+      progressFill.style.width = `${progress}%`;
+      progressText.textContent = `${Math.round(progress)}%`;
+      tipText.textContent = tour.tip;
+
+      if (currentTour === tours.length - 1) {
+        nextBtn.textContent = 'Завершить работу';
+      } else {
+        nextBtn.textContent = 'Перейти к следующему туру';
+      }
+    }
+
+    nextBtn.addEventListener('click', () => {
+      if (currentTour < tours.length - 1) {
+        currentTour++;
+        renderTour();
+      } else {
+        contentArea.style.display = 'none';
+        finalScreen.classList.add('active');
+        stageBadge.textContent = 'Все туры пройдены';
+        progressFill.style.width = '100%';
+        progressText.textContent = '100%';
+      }
+    });
+
+    restartBtn.addEventListener('click', () => {
+      currentTour = 0;
+      finalScreen.classList.remove('active');
+      contentArea.style.display = 'flex';
+      renderTour();
+    });
+
+    renderTour();
+  </script>
+</body>
+</html>
